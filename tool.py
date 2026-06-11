@@ -71,14 +71,20 @@ def cmd_delete(args):
     print(f"Deleted task #{task_id}.")
 
 
+def cmd_clear(_):
+    save_tasks([])
+    print("All tasks cleared.")
+
+
 COMMANDS = {
     "add": cmd_add,
     "list": cmd_list,
     "done": cmd_done,
     "delete": cmd_delete,
+    "clear": cmd_clear,
 }
 
-USAGE = "Usage: tool.py <add|list|done|delete> [args]"
+USAGE = "Usage: tool.py <add|list|done|delete|clear> [args]"
 
 
 def main():
